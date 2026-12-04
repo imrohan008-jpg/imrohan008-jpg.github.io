@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rohan Singhal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-hero-links { margin-top: 16px; }
+      .x-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .x-proved { color: var(--text-secondary); font: var(--type-small); }
+      .x-proved b { color: var(--text-primary); font-weight: var(--weight-medium); }
+
+      .x-ask {
+        position: fixed;
+        right: max(16px, env(safe-area-inset-right, 0px));
+        bottom: max(16px, env(safe-area-inset-bottom, 0px));
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+      }
+      .x-ask__open {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: var(--r-pill);
+        background: var(--fill-primary);
+        color: var(--text-primary-on);
+        font: var(--type-body-strong);
+        box-shadow: var(--hark-shadow);
+        cursor: pointer;
+        transition: transform var(--dur-quick) var(--ease-out);
+      }
+      .x-ask__open:active { transform: scale(0.97); }
+      .x-ask__open svg { flex: none; }
+      .x-ask__panel {
+        width: min(360px, calc(100vw - 32px));
+        max-height: min(560px, calc(100vh - 120px));
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--r-l);
+        background: var(--mat-agent);
+        -webkit-backdrop-filter: var(--hark-blur);
+        backdrop-filter: var(--hark-blur);
+        border: 1px solid var(--stroke-composer);
+        box-shadow: var(--hark-shadow);
+        color: var(--text-primary);
+        overflow: hidden;
+      }
+      .x-ask__panel[hidden] { display: none; }
+      .x-ask__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px 12px 10px 18px;
+        border-bottom: 1px solid var(--stroke-secondary);
+        font: var(--type-label);
+      }
+      .x-ask__top small { display: block; color: var(--text-secondary); font: var(--type-caption); }
+      .x-ask__close {
+        width: var(--tap);
+        height: var(--tap);
+        border: 0;
+        border-radius: var(--r-s);
+        background: transparent;
+        color: var(--text-secondary);
+        font: var(--type-heading);
+        cursor: pointer;
+      }
+      .x-ask__close:hover { background: var(--fill-tertiary); color: var(--text-primary); }
+      .x-ask__log {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px 16px;
+        min-height: 160px;
+      }
+      .x-msg {
+        max-width: 88%;
+        padding: 8px 12px;
+        border-radius: var(--r-m);
+        font: var(--type-small);
+        overflow-wrap: anywhere;
+      }
+      .x-msg--bot { align-self: flex-start; background: var(--fill-tertiary); }
+      .x-msg--me { align-self: flex-end; background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-msg a { color: inherit; text-underline-offset: 3px; }
+      .x-ask__chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+      .x-ask__chips .btn { cursor: pointer; }
+      .x-ask__form {
+        display: flex;
+        gap: 8px;
+        padding: 12px 16px 16px;
+        border-top: 1px solid var(--stroke-secondary);
+      }
+      .x-ask__form input {
+        flex: 1;
+        min-width: 0;
+        min-height: var(--tap);
+        padding: 0 12px;
+        border: 1px solid var(--stroke-primary);
+        border-radius: var(--r-s);
+        background: var(--fill-primary-on);
+        color: var(--text-primary);
+        font: var(--type-body);
+      }
+      .x-ask__form .btn { min-height: var(--tap); cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <img class="hero__img" src="rohan-hero.png" alt="Transmission towers across Pennsylvania farmland at blue hour, with glowing data lines along the cables" />
+          <div class="hero__copy">
+            <p class="hero__eyebrow">Portfolio · Aspiring founder</p>
+            <h1>Rohan Singhal</h1>
+            <p class="hero__sub">I build tools for the systems people depend on — the power grid, emergency response, and AI.</p>
+            <p class="hero__meta">Senior at B. Reed Henderson High School, West Chester, PA · Class of 2027 · Aspiring founder</p>
+            <div class="links x-hero-links">
+              <a class="btn" href="mailto:imrohan008@gmail.com">Email me</a>
+              <a class="btn" href="https://www.linkedin.com/in/rohan2027" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn" href="https://github.com/imrohan008-jpg" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats">
+          <div class="stat"><span class="stat__fig">3</span><span class="stat__label">National 1st-place awards, Constellation Youth Energy Summit</span></div>
+          <div class="stat"><span class="stat__fig">170</span><span class="stat__label">Member DECA chapter, Executive VP</span></div>
+          <div class="stat"><span class="stat__fig">100+</span><span class="stat__label">Swimmers taught</span></div>
+          <div class="stat"><span class="stat__fig">250+</span><span class="stat__label">Volunteer hours: 100+ ElevateChild, 150+ Hari Om Hindu Temple</span></div>
+        </section>
+
+        <section class="section" id="projects" data-nav="Projects">
+          <div class="head">
+            <p class="head__eyebrow">Featured projects</p>
+            <h2>Software for the grid, emergency response and AI.</h2>
+            <p class="head__sub">Five projects, each built to answer a real question.</p>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Volunteer Firefighter Turnout Forecaster</h3>
+              <p class="x-meta"><span class="pill">Founder</span><span class="chip chip--solid">In progress</span><span class="pill">v0 built Dec 2026</span></p>
+              <p>Volunteer fire companies often don't know how many members will respond to a call until it's too late. This model learns each member's response patterns by day and time, predicts turnout, and flags the hours when a chief should call mutual aid early. Built from my work as a West Chester fire cadet.</p>
+              <p class="x-proved"><b>What it proved:</b> existing dispatch apps show who is responding now; this predicts who will.</p>
+            </div>
+            <div>
+              <h3>AI Model Provenance Scanner <small>prcscan</small></h3>
+              <p class="x-meta"><span class="pill">Builder</span><span class="chip">v1 working</span></p>
+              <p>A command-line tool that scans AI codebases for dependence on models and APIs from Chinese AI labs, as federal rules on AI supply chains tighten.</p>
+              <p class="x-proved"><b>What it proved:</b> of 100 top AI repositories on GitHub, 74 referenced a Chinese model or API and 53 included a PRC-hosted endpoint, mostly as optional providers rather than defaults.</p>
+            </div>
+            <div>
+              <h3>GridPulse Energy Saver App</h3>
+              <p class="x-meta"><span class="pill">Founder &amp; Developer</span><span class="chip">Live prototype</span></p>
+              <p>Shows real-time California grid demand against CAISO forecasts and sends conservation alerts, so people cut electricity use when the grid is stressed.</p>
+            </div>
+            <div>
+              <h3>AI-Powered Campus Environmental Monitoring</h3>
+              <p class="x-meta"><span class="pill">Developer</span></p>
+              <p>An IoT sensor network and insight dashboard that uses AI/ML to analyze pollution, find environmental hotspots and predict risks.</p>
+            </div>
+            <div>
+              <h3>Constellation Youth Energy Summit</h3>
+              <p class="x-meta"><span class="pill">Research Manager</span></p>
+              <p>Led research on climate and grid challenges and evaluated four renewable energy and storage technologies.</p>
+              <p class="x-proved"><b>What it proved:</b> the team won three national first-place awards.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="awards" data-nav="Awards">
+          <div class="head">
+            <p class="head__eyebrow">Honors &amp; awards</p>
+            <h2>Three national firsts in energy, plus DECA and academic honors.</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Award</th><th scope="col">From</th><th scope="col">Year</th></tr>
+              </thead>
+              <tbody>
+                <tr class="is-highlight">
+                  <th scope="row">Climate Innovator Award, 1st Place <small>Overall Best Climate Action Plan</small></th>
+                  <td>Constellation Youth Energy Summit</td><td class="num">2025</td>
+                </tr>
+                <tr class="is-highlight">
+                  <th scope="row">Grid Capacity Champion Award, 1st Place</th>
+                  <td>Constellation Youth Energy Summit</td><td class="num">2026</td>
+                </tr>
+                <tr class="is-highlight">
+                  <th scope="row">Deep Dive Award <small>Best Research</small></th>
+                  <td>Constellation Youth Energy Summit</td><td class="num">2026</td>
+                </tr>
+                <tr>
+                  <th scope="row">1st Place, Districts</th>
+                  <td>DECA</td><td class="num">2025</td>
+                </tr>
+                <tr>
+                  <th scope="row">4th Place Districts, 8th Place States</th>
+                  <td>DECA</td><td class="num">2026</td>
+                </tr>
+                <tr>
+                  <th scope="row">National Recognition Program &amp; AP Scholar Award</th>
+                  <td>College Board</td><td class="num">2026</td>
+                </tr>
+                <tr>
+                  <th scope="row">Spanish National Honor Society</th>
+                  <td class="muted">Member</td><td class="num">2025–27</td>
+                </tr>
+                <tr>
+                  <th scope="row">Distinguished Honors Student</th>
+                  <td class="muted">B. Reed Henderson High School</td><td class="num">3 years</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="experience" data-nav="Experience">
+          <div class="head">
+            <p class="head__eyebrow">Experience</p>
+            <h2>From dashboards to the pool deck to the firehouse.</h2>
+          </div>
+          <ol class="timeline">
+            <li class="is-current">
+              <p class="timeline__when">Nov 2026–present</p>
+              <div class="timeline__what"><strong>Marketing &amp; Data Analytics Intern, F2 Strategy / Meradia.</strong> Built Power BI and Excel dashboards tracking marketing and sales metrics, standardized CRM data tagging, and supported website updates.</div>
+            </li>
+            <li>
+              <p class="timeline__when">2024–present</p>
+              <div class="timeline__what"><strong>Volunteer Tutor &amp; Web Support, ElevateChild.org.</strong> 100+ hours teaching English, math and computer skills to underserved students; helped maintain the website.</div>
+            </li>
+            <li>
+              <p class="timeline__when">2023–2026</p>
+              <div class="timeline__what"><strong>Swim Instructor, Goldfish Swim School (2023–2025) and Kids First Swim (2026).</strong> Taught 100+ swimmers aged 4 months to 12 years, including children with disabilities.</div>
+            </li>
+            <li>
+              <p class="timeline__when">2024–2026</p>
+              <div class="timeline__what"><strong>Lifeguard, West Chester YMCA.</strong> Ellis Certified Lifeguard.</div>
+            </li>
+            <li>
+              <p class="timeline__when">Summer 2024</p>
+              <div class="timeline__what"><strong>Firefighter Cadet, West Chester Fire Department.</strong> Volunteer cadet; 40+ hours of emergency response and fire safety training.</div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="leadership" data-nav="Leadership">
+          <div class="head">
+            <p class="head__eyebrow">Leadership &amp; activities</p>
+            <h2>Leading teams, in business, markets, math and music.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>DECA <small>Executive Vice President, 2024–present</small></h3>
+              <p>Helps lead 170 members and directs competition prep.</p>
+            </div>
+            <div>
+              <h3>Stock &amp; Investment Club <small>Chief Investment Officer</small></h3>
+              <p>Co-leads 51 members across 64+ sessions.</p>
+            </div>
+            <div>
+              <h3>Mathletes <small>Secretary</small></h3>
+              <p>32-member team ranked top 30 in PA.</p>
+            </div>
+            <div>
+              <h3>STEM clubs</h3>
+              <ul>
+                <li>State-level Science Olympiad</li>
+                <li>Computer Science Club</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Varsity athletics</h3>
+              <p>Swimming, Track and Cross Country. Top 15 in Chester County, 2023.</p>
+            </div>
+            <div>
+              <h3>Violinist <small>9 years</small></h3>
+              <p>HHS Honors Orchestra and PMEA District 12 Orchestra.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="skills" data-nav="Skills">
+          <div class="head">
+            <p class="head__eyebrow">Skills</p>
+            <h2>Code, data and people.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Technical</h3>
+              <p class="x-meta"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">Machine Learning</span><span class="pill">Data Analysis</span><span class="pill">IoT</span><span class="pill">Power BI</span><span class="pill">Excel</span></p>
+            </div>
+            <div>
+              <h3>Leadership</h3>
+              <p class="x-meta"><span class="pill">Team management</span><span class="pill">Mentoring</span><span class="pill">Public speaking</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="contact" data-nav="Contact">
+          <div class="head">
+            <p class="head__eyebrow">Contact</p>
+            <h2>Have an idea or opportunity? Let's talk.</h2>
+            <p class="head__sub">Looking for summer 2027 founder fellowships, AI research and startup internships.</p>
+          </div>
+          <aside class="callout" aria-label="Get in touch">
+            <p class="callout__head">Get in touch</p>
+            <p class="callout__lead"><strong>Email is the fastest way to reach me:</strong> <a class="link" href="mailto:imrohan008@gmail.com">imrohan008@gmail.com</a></p>
+            <div class="links">
+              <a class="btn" href="mailto:imrohan008@gmail.com">Email me</a>
+              <a class="btn" href="https://www.linkedin.com/in/rohan2027" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn" href="https://github.com/imrohan008-jpg" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </aside>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>Rohan Singhal · West Chester, PA · Class of 2027</p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+
+    <div class="x-ask">
+      <div class="x-ask__panel" id="x-ask-panel" role="dialog" aria-label="Ask about Rohan" hidden>
+        <div class="x-ask__top">
+          <div>Ask about Rohan<small>Canned answers, right in your browser</small></div>
+          <button class="x-ask__close" type="button" aria-label="Close chat">×</button>
+        </div>
+        <div class="x-ask__log" id="x-ask-log" aria-live="polite"></div>
+        <div class="x-ask__chips" id="x-ask-chips">
+          <button class="btn" type="button">What are you building?</button>
+          <button class="btn" type="button">What's the firefighter project?</button>
+          <button class="btn" type="button">What awards have you won?</button>
+          <button class="btn" type="button">How can I reach you?</button>
+        </div>
+        <form class="x-ask__form" id="x-ask-form">
+          <input id="x-ask-input" type="text" autocomplete="off" placeholder="Ask a question" aria-label="Your question" />
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </div>
+      <button class="x-ask__open" type="button" aria-expanded="false" aria-controls="x-ask-panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+        Ask me anything
+      </button>
+    </div>
+
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var EMAIL = '<a href="mailto:imrohan008@gmail.com">imrohan008@gmail.com</a>';
+        var answers = [
+          { k: ["firefight", "fire ", "fire?", "turnout", "forecast", "mutual aid", "volunteer fire", "cadet"],
+            a: "The Volunteer Firefighter Turnout Forecaster (in progress, v0 built Dec 2026) learns each member's response patterns by day and time, predicts expected turnout, and flags the hours when a chief should call mutual aid early. Existing dispatch apps show who is responding now; this predicts who will. It grew out of Rohan's summer 2024 work as a West Chester Fire Department cadet." },
+          { k: ["scanner", "prcscan", "provenance", "chinese", "prc", "supply chain", "deepseek", "qwen"],
+            a: "prcscan is a command-line tool (v1 working) that scans AI codebases for dependence on models and APIs from Chinese AI labs. In a scan of 100 top AI repositories on GitHub, 74 referenced a Chinese model or API and 53 included a PRC-hosted endpoint, mostly as optional providers rather than defaults." },
+          { k: ["gridpulse", "grid", "caiso", "electric", "energy saver", "conservation", "power"],
+            a: "GridPulse (live prototype) shows real-time California grid demand against CAISO forecasts and sends conservation alerts so people cut electricity use when the grid is stressed. Rohan is its founder and developer." },
+          { k: ["environment", "iot", "sensor", "pollution", "campus"],
+            a: "For AI-Powered Campus Environmental Monitoring, Rohan built an IoT sensor network and insight dashboard that uses AI/ML to analyze pollution, find environmental hotspots and predict risks." },
+          { k: ["award", "won", " win ", "honor", "prize", "constellation", "summit", "scholar", "recognition"],
+            a: "Three national first places at the Constellation Youth Energy Summit: the Climate Innovator Award for Overall Best Climate Action Plan (2025), the Grid Capacity Champion Award (2026) and the Deep Dive Award for Best Research (2026). Also DECA 1st Place Districts (2025) and 4th Districts / 8th States (2026), College Board National Recognition and AP Scholar (2026), Spanish National Honor Society, and Distinguished Honors Student for 3 years." },
+          { k: ["deca", "leader", "club", "mathlete", "investment", "stock", "olympiad"],
+            a: "Rohan is Executive Vice President of a 170-member DECA chapter (2024–present) and directs competition prep. He's also Chief Investment Officer of the Stock & Investment Club (51 members, 64+ sessions), Mathletes Secretary (32-member team ranked top 30 in PA), and competes in state-level Science Olympiad." },
+          { k: ["intern", "f2", "meradia", "job", "work experience", "experience", "power bi", "dashboard"],
+            a: "Since Nov 2026 Rohan has been a Marketing & Data Analytics Intern at F2 Strategy / Meradia, building Power BI and Excel dashboards for marketing and sales metrics, standardizing CRM data tagging and supporting website updates." },
+          { k: ["swim", "lifeguard", "pool", "ymca"],
+            a: "Rohan has taught 100+ swimmers aged 4 months to 12 years, including children with disabilities, at Goldfish Swim School (2023–2025) and Kids First Swim (2026). He's also an Ellis Certified Lifeguard at the West Chester YMCA (2024–2026) and swims varsity." },
+          { k: ["violin", "music", "orchestra", "pmea"],
+            a: "Rohan has played violin for 9 years, in the HHS Honors Orchestra and the PMEA District 12 Orchestra." },
+          { k: ["volunteer", "tutor", "elevatechild", "temple", "community"],
+            a: "Rohan has 250+ volunteer hours: 100+ at ElevateChild.org teaching English, math and computer skills to underserved students (and helping maintain the website), and 150+ at Hari Om Hindu Temple." },
+          { k: ["looking", "fellowship", "summer", "opportunit", "seeking", "hire", "hiring", "want", "z fellows", "emergent"],
+            a: "Rohan is looking for summer 2027 founder fellowships, AI research and startup internships. Reach him at " + EMAIL + "." },
+          { k: ["reach", "contact", "email", "linkedin", "github", "talk", "connect"],
+            a: "Email Rohan at " + EMAIL + ". He's also on <a href=\"https://www.linkedin.com/in/rohan2027\" target=\"_blank\" rel=\"noopener\">LinkedIn</a> and <a href=\"https://github.com/imrohan008-jpg\" target=\"_blank\" rel=\"noopener\">GitHub</a>." },
+          { k: ["skill", "python", "java", "machine learning", "language", "stack"],
+            a: "Python, Java, machine learning, data analysis, IoT, Power BI and Excel, plus team management, mentoring and public speaking." },
+          { k: ["building", "build", "project", "working on", "startup", "make"],
+            a: "Rohan builds tools for the systems people depend on. Right now: a Volunteer Firefighter Turnout Forecaster (in progress), prcscan, an AI model provenance scanner (v1 working), and GridPulse, a grid conservation app (live prototype). He also built an AI-powered campus environmental monitor and led research for the Constellation Youth Energy Summit." },
+          { k: ["who", "school", "about", "yourself", "grade", "senior"],
+            a: "Rohan Singhal is a senior at B. Reed Henderson High School in West Chester, PA (Class of 2027) and an aspiring founder who builds software for the power grid, emergency response and AI." }
+        ];
+        var FALLBACK = "Great question — email Rohan at " + EMAIL + ".";
+
+        var root = document.querySelector(".x-ask");
+        var panel = document.getElementById("x-ask-panel");
+        var openBtn = root.querySelector(".x-ask__open");
+        var closeBtn = root.querySelector(".x-ask__close");
+        var log = document.getElementById("x-ask-log");
+        var form = document.getElementById("x-ask-form");
+        var input = document.getElementById("x-ask-input");
+
+        function add(html, who) {
+          var p = document.createElement("p");
+          p.className = "x-msg x-msg--" + who;
+          if (who === "me") p.textContent = html; else p.innerHTML = html;
+          log.appendChild(p);
+          log.scrollTop = log.scrollHeight;
+        }
+        function reply(q) {
+          var t = " " + q.toLowerCase() + " ";
+          for (var i = 0; i < answers.length; i++) {
+            for (var j = 0; j < answers[i].k.length; j++) {
+              if (t.indexOf(answers[i].k[j]) !== -1) return answers[i].a;
+            }
+          }
+          return FALLBACK;
+        }
+        function ask(q) {
+          q = q.trim();
+          if (!q) return;
+          add(q, "me");
+          setTimeout(function () { add(reply(q), "bot"); }, 250);
+        }
+        function setOpen(open) {
+          panel.hidden = !open;
+          openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) {
+            if (!log.children.length) add("Hi! Ask me about Rohan's projects, awards, experience, or how to reach him.", "bot");
+            input.focus();
+          } else {
+            openBtn.focus();
+          }
+        }
+        openBtn.addEventListener("click", function () { setOpen(panel.hidden); });
+        closeBtn.addEventListener("click", function () { setOpen(false); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
+        form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); input.value = ""; });
+        document.getElementById("x-ask-chips").addEventListener("click", function (e) {
+          var b = e.target.closest("button");
+          if (b) ask(b.textContent);
+        });
+      })();
+    </script>
+  </body>
+</html>
